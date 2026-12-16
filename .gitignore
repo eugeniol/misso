@@ -1,0 +1,6 @@
+build/
+web/node_modules/
+web/dist/
+__pycache__/
+.DS_Store
+saved.backup.json

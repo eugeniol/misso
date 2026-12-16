@@ -1,0 +1,20 @@
+{
+  "surface": "/surface.json",
+  "display": {
+    "driver": "ssd1306",
+    "contrast": 40,
+    "popup_ms": 2000,
+    "frame_ms": 66
+  },
+  "midi": {
+    "bend_range": 2
+  },
+  "tempo": {
+    "sync": true,
+    "tap_timeout_ms": 2000
+  },
+  "drums": {
+    "channel": 10,
+    "enabled": true
+  }
+}

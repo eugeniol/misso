@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Misso board, printable layout</title>
+<style>
+@page{size:A4 landscape;margin:9mm}
+*{box-sizing:border-box}
+body{margin:0;font:9pt/1.35 Helvetica,Arial,sans-serif;color:#000;background:#fff}
+.page{page-break-after:always;break-after:page;height:190mm;position:relative}
+.page:last-child{page-break-after:auto}
+h1{font-size:15pt;margin:0 0 1mm}h2{font-size:11pt;margin:3mm 0 1mm}
+p{margin:0 0 1.5mm}
+.row{display:flex;gap:8mm;align-items:flex-start}
+table{border-collapse:collapse;width:100%;font-size:7.5pt}
+th,td{border:.25mm solid #000;padding:.5mm 1.2mm;text-align:left;vertical-align:top}
+th{background:#ddd}
+.key{display:flex;gap:6mm;flex-wrap:wrap;font-size:8pt;margin:1mm 0}
+.key svg{vertical-align:middle;margin-right:1.5mm}
+.cols{columns:2;column-gap:8mm}
+.ft{position:absolute;bottom:0;left:0;right:0;font-size:7.5pt;border-top:.25mm solid #000;padding-top:1mm;display:flex;justify-content:space-between}
+</style>
+</head>
+<body>
+
+<div class="page">
+<h1>Misso synth board: component side (3× scale)</h1>
+<p>25 × 10 holes, 2.54 mm pitch. Seen from the side the parts go on. Holes are column/row from the top-left corner. Numbered circles are wires, listed on page 3.</p>
+<div class="key" id="key1"></div>
+<svg id="comp" width="270mm" height="120mm" viewBox="0 0 270 120"></svg>
+<div class="row" style="margin-top:2mm">
+<div><b>1:1 template</b> (print at 100%, no “fit to page”; 25 holes should measure 63.5 mm)<br><svg id="real" width="80mm" height="34mm" viewBox="0 0 80 34"></svg></div>
+<div style="flex:1"><p><b>Notes.</b> ESP32-C3 SuperMini on female headers, USB-C over the bottom edge; R3 lies flat under it, so fit R3 first. 6N137 notch up, pin 1 at 4/4. Standing parts: the body sits over the first hole listed, and the other lead bends down beside it. D1 stripe at 3/5. C4 + at 19/7, C6 + at 25/5. JP1 is an insulated wire on this side, hopping 5 V over the GND rail. R3 goes to 3V3, never to 5 V.</p></div>
+</div>
+<div class="ft"><span>Page 1 of 3: component side</span><span>Misso synth: ESP32-C3 + 6N137 MIDI in + PWM audio</span></div>
+</div>
+
+<div class="page">
+<h1>Solder side: wiring (mirrored, 3× scale)</h1>
+<p>Turn the board over: this is what you see while soldering wires. Left and right are swapped. Parts are grey, and black dots are their leads. Column numbers run right to left.</p>
+<div class="key" id="key2"></div>
+<svg id="sold" width="270mm" height="120mm" viewBox="0 0 270 120"></svg>
+<div class="ft"><span>Page 2 of 3: solder side, mirrored</span><span>Check every wire with a meter before inserting the chips</span></div>
+</div>
+
+<div class="page">
+<h1>Wire list and parts</h1>
+<div class="row">
+<div style="flex:1"><h2>Wires (solder side unless noted)</h2><table id="wl"><thead><tr><th>#</th><th>Net</th><th>Route (col/row)</th></tr></thead><tbody></tbody></table></div>
+<div style="flex:1.25"><h2>Parts</h2><table id="pl"><thead><tr><th>Ref</th><th>Part</th><th>Holes</th><th>Note</th></tr></thead><tbody></tbody></table></div>
+</div>
+<div class="ft"><span>Page 3 of 3: lists</span><span>Test order: rails → MIDI (GPIO20 idles at 3.3 V) → amp → line out</span></div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const COLS=25,ROWS=10;
+const NETN={v5:'5V',gnd:'GND',v33:'3V3',midi:'MIDI',aud:'Audio',amp:'Amp',line:'Line'};
+const wires=[
+ ['v5',[[1,1],[25,1]],0,'5 V rail'],['gnd',[[1,2],[24,2]],0,'GND rail'],
+ ['v5',[[16,10],[25,10],[25,1]],0,'ESP 5V to rail'],['gnd',[[16,9],[24,9],[24,2]],0,'ESP GND to rail'],
+ ['v33',[[16,8],[15,8],[15,4]],0,'3V3 to R3 (under ESP)'],
+ ['v5',[[8,1],[8,3]],1,'JP1: insulated, component side'],['v5',[[7,3],[8,3]],0,'to C2'],['v5',[[8,3],[8,5],[7,5]],0,'to pin 7'],['v5',[[8,4],[7,4]],0,'to pin 8'],
+ ['gnd',[[6,2],[6,7],[7,7]],0,'to pin 5, runs under the chip'],
+ ['midi',[[1,4],[2,4]],0,'ring to R1'],['midi',[[3,4],[3,5],[4,5]],0,'R1 to pin 2'],['midi',[[1,6],[4,6]],0,'tip to pin 3'],
+ ['midi',[[7,6],[9,6],[9,4],[10,4]],0,'pin 6 to GPIO20'],['midi',[[10,4],[11,4]],0,'GPIO20 to R3'],
+ ['aud',[[16,7],[17,7]],0,'GPIO4 to R2'],['aud',[[18,7],[19,7]],0,'R2 to C4 +'],['aud',[[18,7],[18,8]],0,'to C3'],['aud',[[20,7],[21,7]],0,'C4 − to R6'],['aud',[[20,7],[20,6]],0,'C4 − to R4'],
+ ['amp',[[20,5],[20,3],[23,3]],0,'R4 to H2 L and R'],['amp',[[19,3],[20,3]],0,'R5 to amp line'],
+ ['line',[[22,7],[23,7]],0,'R6 to J2 tip'],['line',[[22,7],[22,8]],0,'to R7'],['line',[[21,8],[22,8]],0,'to C5']
+];
+const parts=[
+ {r:'J1',k:'pads',a:[1,4],b:[1,6],d:'Pads: MIDI jack (on case)',n:'Ring 1/4, tip 1/6, sleeve not connected'},
+ {r:'R1',k:'rs',a:[2,4],b:[3,4],v:'220',d:'Resistor 220 Ω, standing',n:'Body at 2/4'},
+ {r:'D1',k:'ds',a:[3,6],b:[3,5],d:'1N4148, standing',n:'Stripe at 3/5'},
+ {r:'C2',k:'cs',a:[6,3],b:[7,3],v:'100n',d:'Ceramic 100 nF',n:'Decouples 6N137'},
+ {r:'U2',k:'dip',a:[4,4],b:[7,7],d:'6N137 in DIP-8 socket',n:'Notch up, pin 1 at 4/4'},
+ {r:'R3',k:'rf',a:[11,4],b:[15,4],v:'1k',d:'Resistor 1 kΩ, flat under ESP',n:'Fit first'},
+ {r:'U1',k:'esp',a:[10,3],b:[16,10],d:'ESP32-C3 SuperMini, 2×8 female headers',n:'USB-C down'},
+ {r:'R2',k:'rs',a:[17,7],b:[18,7],v:'220',d:'Resistor 220 Ω, standing',n:'Body at 17/7'},
+ {r:'C3',k:'cs',a:[18,8],b:[18,9],v:'100n',d:'Ceramic 100 nF',n:'7 kHz low-pass'},
+ {r:'C4',k:'es',a:[19,7],b:[20,7],v:'10µ',d:'Electrolytic 10 µF',n:'+ at 19/7'},
+ {r:'R4',k:'rs',a:[20,6],b:[20,5],v:'4k7',d:'Resistor 4.7 kΩ, standing',n:'Body at 20/6'},
+ {r:'R5',k:'rs',a:[19,3],b:[19,2],v:'1k',d:'Resistor 1 kΩ, standing',n:'2.2 kΩ = louder'},
+ {r:'R6',k:'rs',a:[21,7],b:[22,7],v:'4k7',d:'Resistor 4.7 kΩ, standing',n:'Body at 21/7'},
+ {r:'R7',k:'rs',a:[22,8],b:[22,9],v:'2k2',d:'Resistor 2.2 kΩ, standing',n:'Body at 22/8'},
+ {r:'C5',k:'cs',a:[21,8],b:[21,9],v:'10n',d:'Ceramic 10 nF',n:'Optional'},
+ {r:'J2',k:'pads',a:[23,7],b:[24,7],d:'Pads: line-out jack (on case)',n:'Tip 23/7 (join tip + ring at jack), sleeve 24/7'},
+ {r:'H2',k:'hdr',a:[22,3],b:[25,3],d:'1×4 header to HW-104',n:'R, L, GND, 5V'},
+ {r:'C6',k:'es',a:[25,5],b:[24,5],v:'100µ',d:'Electrolytic 100 µF',n:'Optional, + at 25/5'}
+];
+const style=n=>n==='gnd'?['#000',1.5,'']:n==='v5'?['#000',1.5,'']:n==='v33'?['#000',.7,'1.6 1']:['#000',.7,''];
+function render(id,P,OX,OY,mirror,opt){
+ const X=c=>OX+((mirror?COLS+1-c:c)-.5)*P,Y=r=>OY+(r-.5)*P,k=P/7.62,dir=mirror?-1:1,AS=mirror?'end':'start',AE=mirror?'start':'end';
+ const ink=opt.ghost?'#999':'#000',fs=opt.fs||2.6;
+ const t=(x,y,s,a='middle',w='',c='#000',f=fs)=>`<text x="${x}" y="${y}" font-size="${f}" text-anchor="${a}" fill="${c}" ${w?'font-weight="700"':''} font-family="Helvetica,Arial,sans-serif">${s}</text>`;
+ let s=`<rect x="${OX-P*.4}" y="${OY-P*.4}" width="${COLS*P+P*.8}" height="${ROWS*P+P*.8}" fill="none" stroke="#000" stroke-width="${.35*k}" rx="${1.2*k}"/>`;
+ for(let c=1;c<=COLS;c++)for(let r=1;r<=ROWS;r++)s+=`<circle cx="${X(c)}" cy="${Y(r)}" r="${.9*k}" fill="none" stroke="#bbb" stroke-width="${.2*k}"/>`;
+ if(opt.nums){for(let c=1;c<=COLS;c++)s+=t(X(c),OY-P*.75,c,'middle','','#000',2.3);for(let r=1;r<=ROWS;r++)s+=t(OX-P*.85,Y(r)+.8,r,'end','','#000',2.3);}
+ const W=(n,pts,top)=>{const [c,w,d]=style(n),pp=pts.map(p=>X(p[0])+','+Y(p[1])).join(' ');
+  if(top)return `<polyline points="${pp}" fill="none" stroke="#000" stroke-width="${.9*k}" stroke-dasharray="${2*k} ${1.2*k}" stroke-linecap="round"/>`;
+  let o=`<polyline points="${pp}" fill="none" stroke="${c}" stroke-width="${w*k}" stroke-linejoin="round" stroke-linecap="round" ${d?`stroke-dasharray="${d.split(' ').map(v=>v*k).join(' ')}"`:''}/>`;
+  if(n==='gnd')o+=`<polyline points="${pp}" fill="none" stroke="#fff" stroke-width="${.55*k}" stroke-linejoin="round" stroke-linecap="round"/>`;
+  return o;};
+ const wiresSvg=()=>wires.map(([n,p,top])=>(opt.comp&&!top)||(!opt.comp&&top)?'':W(n,p,top)).join('');
+ const ghostWires=()=>opt.comp?wires.map(([n,p,top])=>top?'':`<polyline points="${p.map(q=>X(q[0])+','+Y(q[1])).join(' ')}" fill="none" stroke="#ccc" stroke-width="${.5*k}"/>`).join(''):'';
+ const part=p=>{const ax=X(p.a[0]),ay=Y(p.a[1]),bx=X(p.b[0]),by=Y(p.b[1]),mx=(ax+bx)/2,my=(ay+by)/2,hor=ay===by,sw=`stroke="${ink}" stroke-width="${.3*k}"`;
+  let o='';const L=p.r+(p.v?' '+p.v:'');
+  const ld=`<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" ${sw}/>`;
+  if(opt.dots&&p.k!=='dip'&&p.k!=='esp'&&p.k!=='hdr')o+=[p.a,p.b].map(q=>`<circle cx="${X(q[0])}" cy="${Y(q[1])}" r="${.9*k}" fill="#000"/>`).join('');
+  if(p.k==='rs'){o+=ld+`<circle cx="${ax}" cy="${ay}" r="${1.35*k}" fill="#fff" ${sw}/>`;o+=opt.lbl?(hor?t(mx,my-2.1*k,L):t(mx+1.9*k*dir,my+.9*k,L,AS)):'';}
+  else if(p.k==='rf'){o+=ld+`<rect x="${mx-4.5*k}" y="${my-1*k}" width="${9*k}" height="${2*k}" rx="${.7*k}" fill="#fff" ${sw}/>`+(opt.lbl?t(mx,my+.9*k,L):'');}
+  else if(p.k==='cs'){o+=ld+(hor?`<rect x="${mx-1.9*k}" y="${my-.9*k}" width="${3.8*k}" height="${1.8*k}" rx="${.8*k}" fill="#fff" ${sw}/>`:`<rect x="${mx-.9*k}" y="${my-1.9*k}" width="${1.8*k}" height="${3.8*k}" rx="${.8*k}" fill="#fff" ${sw}/>`);
+   o+=opt.lbl?(hor?t(mx,my-1.6*k,L):t(mx-1.5*k*dir,my+.9*k,L,AE)):'';}
+  else if(p.k==='es'){o+=`<circle cx="${mx}" cy="${my}" r="${2.3*k}" fill="#fff" ${sw}/><path d="M${bx} ${my-2*k} A${2*k} ${2*k} 0 0 ${(mirror?bx>ax:bx<ax)?0:1} ${bx} ${my+2*k}" fill="none" stroke="${ink}" stroke-width="${.7*k}"/>`+t(ax,ay+.9*k,'+','middle','1','#000',fs*1.2);
+   o+=opt.lbl?t(mx-dir*(p.r==='C6'?3.4:2.6)*k,my-2.6*k,L,AE):'';}
+  else if(p.k==='ds'){o+=`<rect x="${ax-.8*k}" y="${Math.min(ay,by)-.6*k}" width="${1.6*k}" height="${Math.abs(by-ay)+1.2*k}" rx="${.5*k}" fill="#fff" ${sw}/><rect x="${bx-.8*k}" y="${by-.8*k}" width="${1.6*k}" height="${.7*k}" fill="${ink}"/>`+(opt.lbl?t(mx-1.6*k*dir,my+.9*k,'D1',AE):'');}
+  else if(p.k==='dip'){const x1=Math.min(X(4),X(7))-1.5*k,x2=Math.max(X(4),X(7))+1.5*k,y1=Y(4)-1.6*k,y2=Y(7)+1.6*k;
+   o+=`<rect x="${x1}" y="${y1}" width="${x2-x1}" height="${y2-y1}" fill="#fff" ${sw}/><path d="M${(x1+x2)/2-1*k} ${y1} a${1*k} ${1*k} 0 0 0 ${2*k} 0" fill="none" ${sw}/>`;
+   for(let i=0;i<4;i++){o+=`<rect x="${X(4)-.7*k}" y="${Y(4+i)-.7*k}" width="${1.4*k}" height="${1.4*k}" fill="${opt.dots?'#000':'#fff'}" ${sw}/><rect x="${X(7)-.7*k}" y="${Y(4+i)-.7*k}" width="${1.4*k}" height="${1.4*k}" fill="${opt.dots?'#000':'#fff'}" ${sw}/>`;
+    o+=t(X(4)+(mirror?-1.4:1.4)*k,Y(4+i)+.7*k,i+1,mirror?'end':'start','',ink,fs*.75)+t(X(7)+(mirror?1.4:-1.4)*k,Y(4+i)+.7*k,8-i,mirror?'start':'end','',ink,fs*.75);}
+   o+=t((x1+x2)/2,y2+2.6*k,'U2 6N137','middle','',ink);}
+  else if(p.k==='esp'){const x1=Math.min(X(10),X(16))-1.8*k,x2=Math.max(X(10),X(16))+1.8*k,y1=Y(3)-3*k,y2=Y(10)+3.6*k;
+   o+=`<rect x="${x1}" y="${y1}" width="${x2-x1}" height="${y2-y1}" fill="none" stroke="${ink}" stroke-width="${.3*k}" stroke-dasharray="${1.2*k} ${.8*k}" rx="${.8*k}"/><rect x="${(x1+x2)/2-3.2*k}" y="${y2-2*k}" width="${6.4*k}" height="${4*k}" fill="#fff" ${sw}/>`+t((x1+x2)/2,y2+1*k,'USB-C','middle','',ink,fs*.8);
+   o+=t((x1+x2)/2,y1+1.9*k,'U1 ESP32-C3','middle','',ink,fs*.9);
+   const Lb=['21','20','10','9','8','7','6','5'],Rb=['0','1','2','3','4','3V3','GND','5V'];
+   for(let i=0;i<8;i++){o+=`<circle cx="${X(10)}" cy="${Y(3+i)}" r="${.8*k}" fill="${opt.dots?'#000':'#fff'}" ${sw}/><circle cx="${X(16)}" cy="${Y(3+i)}" r="${.8*k}" fill="${opt.dots?'#000':'#fff'}" ${sw}/>`;
+    o+=t(X(10)+(mirror?-1.4:1.4)*k,Y(3+i)+.7*k,Lb[i],mirror?'end':'start','',ink,fs*.8)+t(X(16)+(mirror?1.4:-1.4)*k,Y(3+i)+.7*k,Rb[i],mirror?'start':'end','',ink,fs*.8);}}
+  else if(p.k==='hdr'){const xa=Math.min(X(22),X(25))-1.3*k,xb=Math.max(X(22),X(25))+1.3*k;o+=`<rect x="${xa}" y="${Y(3)-1.3*k}" width="${xb-xa}" height="${2.6*k}" fill="#fff" ${sw}/>`;
+   ['R','L','G','5V'].forEach((q,i)=>{o+=`<rect x="${X(22+i)-.6*k}" y="${Y(3)-.6*k}" width="${1.2*k}" height="${1.2*k}" fill="${ink}"/>`+t(X(22+i),Y(3)+3*k,q,'middle','',ink,fs*.85);});
+   o+=t((X(22)+X(25))/2,Y(3)-1.9*k,'H2 → HW-104','middle','',ink);}
+  else if(p.k==='pads'){[p.a,p.b].forEach(q=>{o+=`<circle cx="${X(q[0])}" cy="${Y(q[1])}" r="${1.2*k}" fill="none" stroke="${ink}" stroke-width="${.4*k}"/><circle cx="${X(q[0])}" cy="${Y(q[1])}" r="${.5*k}" fill="${ink}"/>`;});
+   if(opt.lbl)o+=p.r==='J1'?t(X(1)+(mirror?2:-2)*k,Y(4)+.9*k,'ring',mirror?'start':'end','',ink)+t(X(1)+(mirror?2:-2)*k,Y(6)+.9*k,'tip',mirror?'start':'end','',ink)+t(X(1)+(mirror?2:-2)*k,Y(5)+.9*k,'J1',mirror?'start':'end','1',ink)
+    :t((X(23)+X(24))/2,Y(7)-1.8*k,'J2 tip | gnd','middle','',ink,fs*.85);}
+  return o;};
+ if(opt.comp){s+=ghostWires();s+=wiresSvg();s+=parts.map(part).join('');}
+ else{s+=parts.map(part).join('');s+=wiresSvg();}
+ if(opt.wn){wires.forEach(([n,p,top],i)=>{if((opt.comp&&!top)||(!opt.comp&&top))return;let best=0,bi=0;for(let j=0;j<p.length-1;j++){const d=Math.hypot(p[j+1][0]-p[j][0],p[j+1][1]-p[j][1]);if(d>best){best=d;bi=j;}}
+  const mx=(X(p[bi][0])+X(p[bi+1][0]))/2,my=(Y(p[bi][1])+Y(p[bi+1][1]))/2;
+  s+=`<circle cx="${mx}" cy="${my}" r="${1.45*k}" fill="#fff" stroke="#000" stroke-width="${.25*k}"/>`+t(mx,my+.75*k,i+1,'middle','1','#000',fs*.8);});}
+ if(opt.rails){s+=t(X(mirror?20:12),Y(1)-1.4*k,'5 V rail','middle','1')+t(X(mirror?20:12),Y(2)+2.6*k,'GND rail','middle','1');}
+ $(id).innerHTML=s;
+}
+render('comp',7.62,40,10,false,{lbl:1,nums:1,comp:1,wn:1,rails:1});
+render('sold',7.62,40,10,true,{lbl:1,nums:1,ghost:1,dots:1,wn:1,rails:1});
+render('real',2.54,6,4,false,{fs:1.4});
+const key=`<span><svg width="12mm" height="3mm" viewBox="0 0 12 3"><line x1="0" y1="1.5" x2="12" y2="1.5" stroke="#000" stroke-width="1.5"/></svg>5 V</span>
+<span><svg width="12mm" height="3mm" viewBox="0 0 12 3"><line x1="0" y1="1.5" x2="12" y2="1.5" stroke="#000" stroke-width="1.5"/><line x1="0" y1="1.5" x2="12" y2="1.5" stroke="#fff" stroke-width=".55"/></svg>GND (hollow)</span>
+<span><svg width="12mm" height="3mm" viewBox="0 0 12 3"><line x1="0" y1="1.5" x2="12" y2="1.5" stroke="#000" stroke-width=".7" stroke-dasharray="1.6 1"/></svg>3V3</span>
+<span><svg width="12mm" height="3mm" viewBox="0 0 12 3"><line x1="0" y1="1.5" x2="12" y2="1.5" stroke="#000" stroke-width=".7"/></svg>signal</span>
+<span><svg width="12mm" height="3mm" viewBox="0 0 12 3"><line x1="0" y1="1.5" x2="12" y2="1.5" stroke="#000" stroke-width=".9" stroke-dasharray="2 1.2"/></svg>JP1 jumper, component side</span>`;
+$('key1').innerHTML=key.replace(/<span>.*?5 V<\/span>\s*/,'').replace(/<span><svg[^]*?GND \(hollow\)<\/span>\s*/,'').replace(/<span><svg[^]*?3V3<\/span>\s*/,'').replace(/<span><svg[^]*?signal<\/span>\s*/,'')+'<span>Grey lines: wires on the other side, shown for reference</span>';
+$('key2').innerHTML=key;
+const f=p=>p.map(q=>q.join('/')).join(' → ');
+$('wl').tBodies[0].innerHTML=wires.map(([n,p,top,d],i)=>`<tr><td>${i+1}</td><td>${NETN[n]}</td><td>${f(p)} <span style="color:#444">· ${d}</span></td></tr>`).join('');
+const holes=p=>p.k==='dip'?'4 & 7 / 4–7':p.k==='esp'?'10 & 16 / 3–10':p.k==='hdr'?'22–25 / 3':`${p.a.join('/')} – ${p.b.join('/')}`;
+$('pl').tBodies[0].innerHTML=parts.map(p=>`<tr><td><b>${p.r}</b></td><td>${p.d}</td><td>${holes(p)}</td><td>${p.n}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>

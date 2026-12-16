@@ -1,0 +1,46 @@
+{
+  "name": "Arturia MiniLab 3",
+  "about": "What each control sends and what it does. type is the kind of control (see control_types in available.json); do is an action from available.json. cc and note take one number or a list. The MiniLab's knobs send different CCs in Arturia mode and in DAW mode, so they are two pages: page 1 in Arturia mode, page 2 in DAW mode: knobs 1-4 shape osc A (cutoff, resonance, level, tune), 5-8 osc B; page 1 works on both together (the third set, 14/15/30/31, is also page 1). CCs are read on every channel. Notes on pad_channel never play: they trigger their action or are ignored.",
+  "pad_channel": 10,
+  "controls": [
+    {"label": "Knob 1",    "type": "knob",    "cc": [74, 14],   "do": "param:cutoff"},
+    {"label": "Knob 2",    "type": "knob",    "cc": [71, 15],   "do": "param:resonance"},
+    {"label": "Knob 3",    "type": "knob",    "cc": [76, 30],   "do": "param:drive"},
+    {"label": "Knob 4",    "type": "knob",    "cc": [77, 31],   "do": "param:detune"},
+    {"label": "Knob 5",    "type": "knob",    "cc": 93,         "do": "param:echo_mix"},
+    {"label": "Knob 6",    "type": "knob",    "cc": 18,         "do": "param:echo_time"},
+    {"label": "Knob 7",    "type": "knob",    "cc": 19,         "do": "param:feedback"},
+    {"label": "Knob 8",    "type": "knob",    "cc": 16,         "do": "param:lfo_depth"},
+
+    {"label": "Knob 1 p2", "type": "knob",    "cc": 86,         "do": "param:cutoff_a"},
+    {"label": "Knob 2 p2", "type": "knob",    "cc": 87,         "do": "param:resonance_a"},
+    {"label": "Knob 3 p2", "type": "knob",    "cc": 89,         "do": "param:level_a"},
+    {"label": "Knob 4 p2", "type": "knob",    "cc": 90,         "do": "param:osc_a_tune"},
+    {"label": "Knob 5 p2", "type": "knob",    "cc": 110,        "do": "param:cutoff_b"},
+    {"label": "Knob 6 p2", "type": "knob",    "cc": 111,        "do": "param:resonance_b"},
+    {"label": "Knob 7 p2", "type": "knob",    "cc": 116,        "do": "param:level_b"},
+    {"label": "Knob 8 p2", "type": "knob",    "cc": 117,        "do": "param:osc_b_tune"},
+
+    {"label": "Fader 1",   "type": "fader",   "cc": [82, 7],    "do": "param:volume"},
+    {"label": "Fader 2",   "type": "fader",   "cc": 83,         "do": "param:attack"},
+    {"label": "Fader 3",   "type": "fader",   "cc": 85,         "do": "param:release"},
+    {"label": "Fader 4",   "type": "fader",   "cc": 17,         "do": "param:lfo_rate"},
+    {"label": "Mod strip", "type": "strip",   "cc": 1,          "do": "param:vibrato"},
+
+    {"label": "Encoder",   "type": "encoder", "cc": [28, 114],  "do": "preset:browse"},
+    {"label": "Record",    "type": "button",  "cc": 108,        "do": "preset:save"},
+    {"label": "Play",      "type": "button",  "cc": 107,        "do": "preset:reload"},
+    {"label": "Stop",      "type": "button",  "cc": 106,        "do": "preset:reset"},
+    {"label": "Tap",       "type": "button",  "cc": 109,        "do": "tempo:tap"},
+    {"label": "Loop",      "type": "button",  "cc": 105,        "do": "tempo:sync"},
+
+    {"label": "Pad 1",     "type": "pad",     "note": 36,       "do": "wave_a:sine"},
+    {"label": "Pad 2",     "type": "pad",     "note": 37,       "do": "wave_a:triangle"},
+    {"label": "Pad 3",     "type": "pad",     "note": 38,       "do": "wave_a:saw"},
+    {"label": "Pad 4",     "type": "pad",     "note": 39,       "do": "wave_a:square"},
+    {"label": "Pad 5",     "type": "pad",     "note": 40,       "do": "wave_b:sine"},
+    {"label": "Pad 6",     "type": "pad",     "note": 41,       "do": "wave_b:triangle"},
+    {"label": "Pad 7",     "type": "pad",     "note": 42,       "do": "wave_b:saw"},
+    {"label": "Pad 8",     "type": "pad",     "note": 43,       "do": "wave_b:square"}
+  ]
+}

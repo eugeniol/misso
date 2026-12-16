@@ -1,0 +1,136 @@
+{
+  "about": "Everything misso can do, for a UI that lets you choose what each control does. Read only: the board never changes it. A surface (surface.json) gives each control a 'do' made of an action from 'actions'; presets give each param a position. Every param is moved with a position 0..127; 'display' says what that position means, so a UI can show real units. check_data.py checks this file against the firmware.",
+  "version": 1,
+
+  "control_types": {
+    "knob":    {"sends": "cc",   "values": "absolute", "about": "Turns: 0..127"},
+    "fader":   {"sends": "cc",   "values": "absolute", "about": "Slides: 0..127"},
+    "strip":   {"sends": "cc",   "values": "absolute", "about": "Touch strip: 0..127"},
+    "encoder": {"sends": "cc",   "values": "relative", "about": "Endless: above 64 is a step clockwise, below 64 a step back"},
+    "button":  {"sends": "cc",   "values": "momentary", "about": "Acts on press (value above 0), release is ignored"},
+    "pad":     {"sends": "note", "values": "momentary", "about": "Note on pad_channel: acts on hit, never plays a synth note. On the drum channel (conf.json drums) a pad with no action plays its General MIDI drum"}
+  },
+
+  "groups": [
+    {"id": "osc",    "name": "Oscillators"},
+    {"id": "filter", "name": "Filter"},
+    {"id": "env",    "name": "Envelope"},
+    {"id": "lfo",    "name": "LFO"},
+    {"id": "echo",   "name": "Echo"},
+    {"id": "play",   "name": "Playing"},
+    {"id": "out",    "name": "Output"},
+    {"id": "preset", "name": "Presets"},
+    {"id": "tempo",  "name": "Tempo"},
+    {"id": "drums",  "name": "Drums"}
+  ],
+
+  "display_types": {
+    "linear":  "from + (to - from) * v / 127, in unit",
+    "exp":     "from * (to / from) ^ (v / 127), in unit",
+    "percent": "to * v / 127, as a percent (to is the top, in percent)",
+    "signed":  "with linear: an offset, shown with + or -; 64 is 0",
+    "steps":   "0..127 split into equal steps: step = v * steps.length / 128; off_at_zero means v = 0 is 'off'",
+    "synced":  "when tempo sync is on and a tempo is known, the param snaps to 'synced_steps' instead (same split)"
+  },
+
+  "params": [
+    {"id": "wave_a",     "kind": "choice", "name": "Wave A", "group": "osc", "about": "Waveform of oscillator A", "options": ["sine", "triangle", "saw", "square"], "default": "saw", "note": "Not a 0..127 param: set with the wave_a action, saved in presets as a name"},
+    {"id": "wave_b",     "kind": "choice", "name": "Wave B", "group": "osc", "about": "Waveform of oscillator B", "options": ["sine", "triangle", "saw", "square"], "default": "saw", "note": "Not a 0..127 param: set with the wave_b action, saved in presets as a name"},
+
+    {"id": "detune",     "name": "Detune",     "group": "osc",    "default": 33,  "about": "Osc B a little sharp of A: the fat chorus sound", "display": {"type": "linear", "from": 0, "to": 40, "unit": "cents"}},
+    {"id": "osc_b_tune", "name": "Osc B tune", "group": "osc",    "default": 64,  "about": "Osc B octaves and intervals away from A", "display": {"type": "steps", "steps": ["-2 oct", "-1 oct", "-5th", "-4th", "unison", "+4th", "+5th", "+1 oct", "+2 oct"]}},
+    {"id": "osc_a_tune", "name": "Osc A tune", "group": "osc",    "default": 64,  "about": "Osc A octaves and intervals away from the key played", "display": {"type": "steps", "steps": ["-2 oct", "-1 oct", "-5th", "-4th", "unison", "+4th", "+5th", "+1 oct", "+2 oct"]}},
+    {"id": "level_a",    "name": "A level",    "group": "osc",    "default": 127, "about": "Volume of osc A into its filter; 127 = full", "display": {"type": "percent", "to": 100}},
+    {"id": "level_b",    "name": "B level",    "group": "osc",    "default": 127, "about": "Volume of osc B into its filter; 127 = full", "display": {"type": "percent", "to": 100}},
+
+    {"id": "cutoff",     "name": "Cutoff",     "group": "filter", "default": 76,  "about": "Low-pass filter, both oscillators: lower is darker", "display": {"type": "linear", "from": 0.5, "to": 16.4, "unit": "kHz"}},
+    {"id": "resonance",  "name": "Resonance",  "group": "filter", "default": 60,  "about": "Peak at the cutoff, both oscillators: higher is sharper, whistles near the top", "display": {"type": "percent", "to": 100}},
+    {"id": "drive",      "name": "Drive",      "group": "filter", "default": 64,  "about": "Gain into the filters: soft distortion, on each oscillator", "display": {"type": "exp", "from": 1, "to": 33.8, "unit": "x"}},
+    {"id": "filter_env", "name": "Filter env", "group": "filter", "default": 0,   "about": "Each new note opens the filter, then it closes over the decay time: pluck, wow", "display": {"type": "percent", "to": 100}},
+    {"id": "vel_bright", "name": "Vel bright", "group": "filter", "default": 0,   "about": "Harder playing opens the filter more, softer playing closes it: picked-string dynamics. Off at 0", "display": {"type": "percent", "to": 100}},
+    {"id": "key_track",  "name": "Key track",  "group": "filter", "default": 0,   "about": "The filter follows the last note played: at 100% it moves an octave per octave, so high notes stay as bright as low ones", "display": {"type": "percent", "to": 100}},
+    {"id": "cutoff_a",    "name": "A cutoff",    "group": "filter", "default": 64, "about": "Osc A's filter, relative to Cutoff: 64 = the same, lower is darker", "display": {"type": "linear", "from": -8, "to": 7.875, "unit": "kHz", "signed": true}},
+    {"id": "resonance_a", "name": "A resonance", "group": "filter", "default": 64, "about": "Osc A's filter, relative to Resonance: 64 = the same", "display": {"type": "linear", "from": -100.8, "to": 99.2, "unit": "%", "signed": true}},
+    {"id": "cutoff_b",    "name": "B cutoff",    "group": "filter", "default": 64, "about": "Osc B's filter, relative to Cutoff: 64 = the same, lower is darker", "display": {"type": "linear", "from": -8, "to": 7.875, "unit": "kHz", "signed": true}},
+    {"id": "resonance_b", "name": "B resonance", "group": "filter", "default": 64, "about": "Osc B's filter, relative to Resonance: 64 = the same", "display": {"type": "linear", "from": -100.8, "to": 99.2, "unit": "%", "signed": true}},
+
+    {"id": "attack",     "name": "Attack",     "group": "env",    "default": 27,  "about": "Time to full volume", "display": {"type": "exp", "from": 1, "to": 2000, "unit": "ms"}},
+    {"id": "decay",      "name": "Decay",      "group": "env",    "default": 57,  "about": "Time from full volume down to sustain; also the filter envelope's time", "display": {"type": "exp", "from": 10, "to": 4000, "unit": "ms"}},
+    {"id": "sustain",    "name": "Sustain",    "group": "env",    "default": 100, "about": "Volume while the key is held, after decay", "display": {"type": "percent", "to": 100}},
+    {"id": "release",    "name": "Release",    "group": "env",    "default": 78,  "about": "Fade time after the key is let go", "display": {"type": "exp", "from": 10, "to": 4000, "unit": "ms"}},
+
+    {"id": "lfo_rate",   "name": "LFO rate",   "group": "lfo",    "default": 72,  "about": "LFO speed", "display": {"type": "exp", "from": 0.1, "to": 20, "unit": "Hz", "synced_steps": ["2 bars", "1 bar", "1/2", "1/4", "1/8", "1/8 trip", "1/16", "1/32"]}},
+    {"id": "lfo_shape",  "name": "LFO shape",  "group": "lfo",    "default": 0,   "about": "LFO waveform; random = a new level every cycle (sample and hold)", "display": {"type": "steps", "steps": ["sine", "triangle", "saw", "square", "random"]}},
+    {"id": "lfo_depth",  "name": "LFO depth",  "group": "lfo",    "default": 0,   "about": "How far the LFO moves the cutoff", "display": {"type": "percent", "to": 100}},
+    {"id": "vibrato",    "name": "Vibrato",    "group": "lfo",    "default": 0,   "about": "How far the LFO moves the pitch", "display": {"type": "linear", "from": 0, "to": 0.5, "unit": "semi"}},
+
+    {"id": "echo_mix",   "name": "Echo mix",   "group": "echo",   "default": 0,   "about": "Echo level", "display": {"type": "percent", "to": 99}},
+    {"id": "echo_time",  "name": "Echo time",  "group": "echo",   "default": 84,  "about": "Delay between repeats; moving it bends the pitch like tape", "display": {"type": "exp", "from": 30, "to": 990, "unit": "ms", "synced_steps": ["1/32", "1/16", "1/8 trip", "1/16 dot", "1/8", "1/4 trip", "1/8 dot", "1/4", "1/4 dot", "1/2"]}},
+    {"id": "feedback",   "name": "Feedback",   "group": "echo",   "default": 59,  "about": "How many repeats; each one darker", "display": {"type": "percent", "to": 92}},
+
+    {"id": "glide",      "name": "Glide",      "group": "play",   "default": 0,   "about": "Notes slide from the last note played", "display": {"type": "exp", "from": 10, "to": 2000, "unit": "ms", "off_at_zero": true}},
+    {"id": "mono",       "name": "Mono",       "group": "play",   "default": 0,   "about": "poly = up to 4 notes; mono = one note, each key restarts it, letting go returns to a key still held; legato = one note, overlapping keys only change pitch (sliding if Glide is on)", "display": {"type": "steps", "steps": ["poly", "mono", "legato"]}},
+
+    {"id": "volume",     "name": "Volume",     "group": "out",    "default": 100, "about": "Master volume; 127 = unity", "display": {"type": "percent", "to": 100}},
+
+    {"id": "drum_level", "name": "Drum level", "group": "drums",  "default": 100, "about": "Volume of the drum kit, apart from the synth's Volume; 127 = unity", "display": {"type": "percent", "to": 100}},
+    {"id": "drum_tune",  "name": "Drum tune",  "group": "drums",  "default": 64,  "about": "Pitch of every drum, from the next hit: 64 = as built", "display": {"type": "linear", "from": -12, "to": 11.8125, "unit": "semi", "signed": true}},
+    {"id": "drum_decay", "name": "Drum decay", "group": "drums",  "default": 64,  "about": "Length of every drum, from the next hit: 1x = as built", "display": {"type": "exp", "from": 0.25, "to": 3.918, "unit": "x"}},
+    {"id": "drum_echo",  "name": "Drum echo",  "group": "drums",  "default": 0,   "about": "Sends the drums into the echo; you hear the repeats at the Echo mix level", "display": {"type": "percent", "to": 100}}
+  ],
+
+  "actions": [
+    {"do": "param:<param>",   "name": "Move a parameter", "fits": ["knob", "fader", "strip"], "args": "params whose kind is not choice", "about": "The control's 0..127 becomes the parameter's position"},
+    {"do": "wave_a:<wave>",   "name": "Wave A",       "group": "osc",    "fits": ["pad", "button"], "args": ["sine", "triangle", "saw", "square"], "about": "Set oscillator A's waveform"},
+    {"do": "wave_b:<wave>",   "name": "Wave B",       "group": "osc",    "fits": ["pad", "button"], "args": ["sine", "triangle", "saw", "square"], "about": "Set oscillator B's waveform"},
+    {"do": "preset:browse",   "name": "Browse presets", "group": "preset", "fits": ["encoder"],      "about": "Step through the preset slots (as many as presets.json has, up to 16)"},
+    {"do": "preset:save",     "name": "Save preset",  "group": "preset", "fits": ["button", "pad"], "about": "Save the current sound to this slot (saved.json)"},
+    {"do": "preset:reload",   "name": "Reload preset", "group": "preset", "fits": ["button", "pad"], "about": "Undo changes since the last save"},
+    {"do": "preset:reset",    "name": "Reset preset", "group": "preset", "fits": ["button", "pad"], "about": "Back to the built-in sound, forgets your save"},
+    {"do": "tempo:tap",       "name": "Tap tempo",    "group": "tempo",  "fits": ["button", "pad"], "about": "Tap 2 or more times; ignored while MIDI clock runs"},
+    {"do": "tempo:sync",      "name": "Tempo sync",   "group": "tempo",  "fits": ["button", "pad"], "about": "Echo time and LFO rate snap to beats, or not"},
+    {"do": "notes_off",       "name": "All notes off", "group": "play",  "fits": ["button", "pad"], "about": "Stop every sounding note and drum"},
+    {"do": "drum:<sound>",    "name": "Drum",         "group": "drums",  "fits": ["pad", "button"], "args": ["kick", "kick_deep", "rim", "snare", "clap", "snare_bright", "tom_low_floor", "closed_hat", "tom_high_floor", "pedal_hat", "tom_low", "open_hat", "tom_low_mid", "tom_hi_mid", "crash", "tom_high", "ride", "ride_bell", "tambourine", "splash", "cowbell", "crash2", "bongo_high", "bongo_low", "conga_mute", "conga_high", "conga_low", "cabasa", "maracas", "claves", "wood_high", "wood_low"], "about": "Hit a drum; a pad's velocity sets how loud. The same sounds the drum channel plays (see drums)"}
+  ],
+
+  "drums": {
+    "about": "The 808-style drum kit. Notes on the drum channel (conf.json drums.channel, General MIDI: 10) play these sounds; other notes there are silent. A note that surface.json binds to a pad action (pad_channel = the drum channel) does that action instead. Each sound can also go on a pad or button with drum:<sound>. Velocity sets how loud; note-offs are ignored; closed and pedal hat cut the open hat.",
+    "notes": [
+      {"note": 35, "name": "Acoustic Bass Drum", "sound": "kick_deep"},
+      {"note": 36, "name": "Bass Drum 1", "sound": "kick"},
+      {"note": 37, "name": "Side Stick", "sound": "rim"},
+      {"note": 38, "name": "Acoustic Snare", "sound": "snare"},
+      {"note": 39, "name": "Hand Clap", "sound": "clap"},
+      {"note": 40, "name": "Electric Snare", "sound": "snare_bright"},
+      {"note": 41, "name": "Low Floor Tom", "sound": "tom_low_floor"},
+      {"note": 42, "name": "Closed Hi-Hat", "sound": "closed_hat"},
+      {"note": 43, "name": "High Floor Tom", "sound": "tom_high_floor"},
+      {"note": 44, "name": "Pedal Hi-Hat", "sound": "pedal_hat"},
+      {"note": 45, "name": "Low Tom", "sound": "tom_low"},
+      {"note": 46, "name": "Open Hi-Hat", "sound": "open_hat"},
+      {"note": 47, "name": "Low-Mid Tom", "sound": "tom_low_mid"},
+      {"note": 48, "name": "Hi-Mid Tom", "sound": "tom_hi_mid"},
+      {"note": 49, "name": "Crash Cymbal 1", "sound": "crash"},
+      {"note": 50, "name": "High Tom", "sound": "tom_high"},
+      {"note": 51, "name": "Ride Cymbal 1", "sound": "ride"},
+      {"note": 53, "name": "Ride Bell", "sound": "ride_bell"},
+      {"note": 54, "name": "Tambourine", "sound": "tambourine"},
+      {"note": 55, "name": "Splash Cymbal", "sound": "splash"},
+      {"note": 56, "name": "Cowbell", "sound": "cowbell"},
+      {"note": 57, "name": "Crash Cymbal 2", "sound": "crash2"},
+      {"note": 59, "name": "Ride Cymbal 2", "sound": "ride"},
+      {"note": 60, "name": "Hi Bongo", "sound": "bongo_high"},
+      {"note": 61, "name": "Low Bongo", "sound": "bongo_low"},
+      {"note": 62, "name": "Mute Hi Conga", "sound": "conga_mute"},
+      {"note": 63, "name": "Open Hi Conga", "sound": "conga_high"},
+      {"note": 64, "name": "Low Conga", "sound": "conga_low"},
+      {"note": 69, "name": "Cabasa", "sound": "cabasa"},
+      {"note": 70, "name": "Maracas", "sound": "maracas"},
+      {"note": 75, "name": "Claves", "sound": "claves"},
+      {"note": 76, "name": "Hi Wood Block", "sound": "wood_high"},
+      {"note": 77, "name": "Low Wood Block", "sound": "wood_low"}
+    ]
+  },
+
+  "fixed": "Not assignable, always on: keys play notes, notes on the drum channel play drums (conf.json drums), pitch bend (range in conf.json), MIDI clock sets the tempo, CC120/CC123 stop all notes and drums."
+}
