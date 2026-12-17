@@ -24,10 +24,11 @@ and the [config app](https://eugeniol.github.io/misso/config.html) for knob assi
 | PCM5102A I2S DAC | BCK GPIO5, LCK GPIO6, DIN GPIO7, SCK to GND, VIN 5 V |
 | MIDI in: TRS jack -> 6N137 optocoupler | GPIO20 (UART1 RX) |
 | OLED SSD1306 / SH1106, I2C 0x3C | SDA GPIO0, SCL GPIO1 |
-| Amp (HW-104 / PAM8403) + speaker, line out | from the DAC output |
+| Amp (HW-104 / PAM8403) + speaker | from the DAC's L/R through 10 kΩ; the DAC's jack is the line out |
 
-No DAC? Build with PWM audio on GPIO4 (RC filter into the amp, see the build sheet):
-`-DAUDIO_I2S=0`.
+No DAC? The firmware can still put PWM audio on GPIO4 instead (build with `-DAUDIO_I2S=0`;
+it needs an RC low-pass, about 220 Ω and 100 nF, then a DC-blocking capacitor before the amp).
+The build sheet covers the DAC build only.
 
 USB keyboards work too: `midi_bridge.py` forwards MIDI from the computer over USB serial.
 

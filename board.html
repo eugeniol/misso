@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Misso synth board</title>
-<meta name="claude:search" content="Build sheet for a small MIDI synthesizer on a 25 by 10 hole perfboard: an ESP32-C3 module, a 6N137 optocoupler MIDI input from a TRS jack, and a PCM5102A I²S DAC module feeding a PAM8403 amplifier module and a line-out jack, with a filtered PWM output as a no-DAC option, plus a small I²C OLED display with decoupling capacitors. Shows a hole-by-hole top-view layout, schematics, the signal flow, a pin map, a parts list, a power budget and a build-and-test order. Like a DIY electronics kit instruction sheet or a stripboard layout plan.">
+<meta name="claude:search" content="Build sheet for a small MIDI synthesizer on a 25 by 10 hole perfboard: an ESP32-C3 module, a 6N137 optocoupler MIDI input from a TRS jack, and a PCM5102A I²S DAC module feeding a PAM8403 amplifier module and a line-out jack plus a small I²C OLED display with decoupling capacitors. Shows a hole-by-hole top-view layout, schematics, the signal flow, a pin map, a parts list, a power budget and a build-and-test order. Like a DIY electronics kit instruction sheet or a stripboard layout plan.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -67,7 +67,7 @@ code{font-size:.92em;background:var(--soft);padding:1px 5px;border-radius:4px;ov
 <header class="band top">
 <div class="in">
 <h1>Misso synth board</h1>
-<p>Everything fits on a 25 × 10 hole board, about 3 × 7 cm. Resistors and capacitors stand upright, and the jacks mount on the case, wired to pads. The ESP32-C3 sits in the middle with its USB port over the bottom edge. The MIDI input is on its left, with a 6-pin header H4 along the bottom edge below it that runs a 6-wire cable to the PCM5102A DAC module, which sits off the board. A small header right of the ESP feeds the 128 × 64 OLED display. The filter parts on the right are only for the PWM option, a build without the DAC.</p>
+<p>Everything fits on a 25 × 10 hole board, about 3 × 7 cm. Resistors and capacitors stand upright, and the MIDI jack mounts on the case, wired to pads. The ESP32-C3 sits in the middle with its USB port over the bottom edge. The MIDI input is on its left, with a 6-pin header H4 along the bottom edge below it that runs a 6-wire cable to the PCM5102A DAC module, which sits off the board. A small header right of the ESP feeds the 128 × 64 OLED display.</p>
 <div class="facts">
 <div><b>25 × 10</b>holes, 2.54 mm</div>
 <div><b>GPIO20</b>MIDI in, 31 250 baud</div>
@@ -75,7 +75,7 @@ code{font-size:.92em;background:var(--soft);padding:1px 5px;border-radius:4px;ov
 <div><b>GPIO0/1</b>OLED display, I²C at 0x3C</div>
 <div><b>5 V, 2 A</b>one supply for everything</div>
 </div>
-<div class="boardwrap scroll"><svg id="board" viewBox="0 0 860 420" role="img" aria-label="Top view of the 25 by 10 hole board. 5 V and GND rails run along rows 1 and 2. The MIDI pads and 6N137 are on the left, with the 1 by 6 DAC header H4 below them in row 10, columns 1 to 6. The ESP32-C3 sits in the centre with USB over the bottom edge, and the standing PWM-option filter parts, amp header and line-out pads are on the right. A 4-pin display header sits in column 18, next to the ESP, with a 100 microfarad capacitor beside it and a 100 nanofarad capacitor across its power pins on the solder side."></svg></div>
+<div class="boardwrap scroll"><svg id="board" viewBox="0 0 860 420" role="img" aria-label="Top view of the 25 by 10 hole board. 5 V and GND rails run along rows 1 and 2. The MIDI pads and 6N137 are on the left, with the 1 by 6 DAC header H4 below them in row 10, columns 1 to 6. The ESP32-C3 sits in the centre with USB over the bottom edge, and the 2-pin amp power header H2 and capacitor C6 are on the right. A 4-pin display header sits in column 18, next to the ESP, with a 100 microfarad capacitor beside it and a 100 nanofarad capacitor across its power pins on the solder side."></svg></div>
 <p class="sm" style="margin-top:8px">The view is from the component side. Solid coloured lines are wires on the solder side. The dashed lines JP1–JP5 are insulated wires on the component side: JP1 carries 5 V over the GND rail, JP4 (red, along the left edge) and JP5 (grey, column 2) bring 5 V and GND down to H4, and JP2 and JP3, the short grey and orange dashes in column 17, bring GND and 3V3 to the display header. H3's pins are coloured by signal: from the top, SDA (green), SCL (pink), GND (grey), 3V3 (orange). C7 stands beside H3, and the small orange tag between H3's GND and 3V3 pins is C8, soldered on the solder side. H4's pins are coloured the same way, left to right: VIN (5 V), GND, SCK (tied to GND), then the I²S lines DIN, LCK and BCK (teal). Hover or tap a part to find it in the parts list. Holes are counted from the top-left corner as column/row, for example 10/4.</p>
 </div>
 </header>
@@ -95,10 +95,9 @@ code{font-size:.92em;background:var(--soft);padding:1px 5px;border-radius:4px;ov
 <p><b>Check the ESP pin order.</b> The drawing uses the common <b>ESP32-C3 SuperMini</b> layout. If your board's silkscreen differs, follow the GPIO names. The connections stay the same.</p>
 <p><b>The ESP faces down.</b> Its USB-C port overhangs the bottom edge, so the cable plugs in from below.</p>
 <p><b>The 6N137 notch points up.</b> Pin 1 is top-left, at 4/4.</p>
-<p><b>Fit R3 before the ESP.</b> It lies flat under the module, between the header rows. Low parts and wires fit there, because the female headers lift the module about 8 mm.</p><p><b>Mind the tight spots.</b> H2’s L pin (23/3) sits right next to its GND pin (24/3), G21 (10/3) right next to G20 (10/4), and H4's VIN pin (1/10) right next to its GND pin (2/10). Check for solder bridges with a meter.</p>
+<p><b>Fit R3 before the ESP.</b> It lies flat under the module, between the header rows. Low parts and wires fit there, because the female headers lift the module about 8 mm.</p><p><b>Mind the tight spots.</b> G21 (10/3) sits right next to G20 (10/4), and H4's VIN pin (1/10) right next to its GND pin (2/10). Check for solder bridges with a meter.</p>
 <p><b>The DAC is off the board.</b> The PCM5102A module doesn't fit on 25 × 10 holes, so it mounts in the case and plugs into H4 with a 6-wire Dupont cable. Its own 3.5 mm jack is the line out.</p>
-<p><b>The PWM parts are optional.</b> R2, R4–R7, C3–C5 and J2 are only needed for a build without the DAC. With the DAC you can leave them off, and GPIO4 stays unused.</p>
-<p><b>The jacks are off the board.</b> Mount the MIDI jack on the case and run short wires to J1 (ring 1/4, tip 1/6). For the PWM option, wire a line-out jack to J2 (tip 23/7, sleeve 24/7), and join its tip and ring so both stereo channels play.</p>
+<p><b>The MIDI jack is off the board.</b> Mount it on the case and run short wires to J1 (ring 1/4, tip 1/6).</p>
 </div>
 </div></section>
 
@@ -106,7 +105,7 @@ code{font-size:.92em;background:var(--soft);padding:1px 5px;border-radius:4px;ov
 <h2>One path in, two paths out</h2>
 <p>MIDI arrives through the optocoupler. The ESP32-C3 sends 16-bit samples at 32.7 kHz over I²S to the PCM5102A DAC, which turns them into line-level audio. That splits into a speaker path through the HW-104 and the DAC's own line-out jack.</p>
 <figure class="sch scroll"><svg id="flowsvg" viewBox="0 0 1040 300" role="img" aria-label="Signal flow: MiniLab 3 MIDI out, through the 6N137, into GPIO20. The ESP32-C3 drives the OLED display over I²C on GPIO0 and 1, and sends I²S on GPIO5, 6 and 7 to the PCM5102A DAC module. The DAC's L and R outputs go through 10 kilohm series resistors to the HW-104 amp and speaker, and out of the DAC's 3.5 mm jack as line out. One 5 V supply feeds the ESP32-C3, the 6N137, the DAC and the HW-104."></svg>
-<figcaption>The 6N137 keeps the keyboard's ground separate from the synth's ground, so the MiniLab can run from its own supply or share one. Output latency is about 7 ms: six 32-frame DMA buffers plus a 32-frame buffer. In the PWM option, GPIO4 and the RC filter take the DAC's place; see Audio out.</figcaption></figure>
+<figcaption>The 6N137 keeps the keyboard's ground separate from the synth's ground, so the MiniLab can run from its own supply or share one. Output latency is about 7 ms: six 32-frame DMA buffers plus a 32-frame buffer.</figcaption></figure>
 </div></section>
 
 <section class="band" id="midi"><div class="in">
@@ -118,9 +117,9 @@ code{font-size:.92em;background:var(--soft);padding:1px 5px;border-radius:4px;ov
 
 <section class="band" id="audio"><div class="in">
 <h2>Audio out: an I²S DAC, then split</h2>
-<p>The default firmware sends 16-bit audio at about 32.7 kHz to a PCM5102A DAC module, the common purple GY-PCM5102 board. It needs three signal wires and power, and makes its own clock from BCK, so SCK goes to GND.</p>
+<p>The firmware sends 16-bit audio at about 32.7 kHz to a PCM5102A DAC module, the common purple GY-PCM5102 board. It needs three signal wires and power, and makes its own clock from BCK, so SCK goes to GND.</p>
 <figure class="sch scroll"><svg id="dacsvg" viewBox="0 0 920 350" role="img" aria-label="DAC schematic. From H4 on the board, a 6-wire cable runs to the PCM5102A module: 5 V to VIN, GND to GND, GND to SCK, GPIO5 to BCK, GPIO6 to LCK and GPIO7 to DIN. The back jumpers are set FLT low, DEMP low, XSMT high, FMT low. The module's L and R outputs go through 10 kilohm R9 and R10 to the HW-104's L and R inputs, and its 3.5 mm jack is the line out at about 2 volts RMS."></svg>
-<figcaption>The same mono sound plays on L and R. Full scale is about 2 Vrms, roughly five times the old PWM line level, so R9 and R10 are there to tame it at the amp.</figcaption></figure>
+<figcaption>The same mono sound plays on L and R. Full scale is about 2 Vrms, a hot line level, so R9 and R10 are there to tame it at the amp.</figcaption></figure>
 <div class="grid" style="margin-top:18px">
 <div>
 <h3 style="margin-top:0">Set the four jumpers on the back</h3>
@@ -131,15 +130,11 @@ code{font-size:.92em;background:var(--soft);padding:1px 5px;border-radius:4px;ov
 <p><b>FMT = L:</b> standard I²S format, which is what the ESP32-C3 sends. H expects left-justified data.</p>
 </div>
 <div>
-<div class="note" style="margin-top:0"><b>The DAC is much hotter than the PWM line.</b> About 2 Vrms full scale can overdrive the HW-104 and clip. Put a 10 kΩ resistor (R9, R10) in series with each of the amp's L and R inputs, or keep the amp's volume low. Feed the line out into an input that's turned down first.</div>
-<p class="sm">The DAC needs about 20 mA from 5 V and makes its own 3.3 V. With the DAC build, the HW-104 takes only 5 V and GND from H2, and its L and R inputs come from the DAC. GPIO4 stays unused.</p>
+<div class="note" style="margin-top:0"><b>The DAC's output is hot.</b> About 2 Vrms full scale can overdrive the HW-104 and clip. Put a 10 kΩ resistor (R9, R10) in series with each of the amp's L and R inputs, or keep the amp's volume low. Feed the line out into an input that's turned down first.</div>
+<p class="sm">The DAC needs about 20 mA from 5 V and makes its own 3.3 V. The HW-104 takes only 5 V and GND from H2, and its L and R inputs come from the DAC.</p>
 </div>
 </div>
-<h3>PWM option, no DAC</h3>
-<p>Without a DAC, the firmware can put PWM on GPIO4 instead, filtered by the parts on the right of the board. Build it with <code>arduino-cli compile --build-property "compiler.cpp.extra_flags=-DAUDIO_I2S=0"</code>. GPIO5, 6 and 7 are then free.</p>
-<figure class="sch scroll"><svg id="audiosvg" viewBox="0 0 920 380" role="img" aria-label="PWM option audio schematic. GPIO4 goes through 220 ohm R2 to node A, with 100 nF C3 to GND, a 7 kilohertz low-pass. A 10 microfarad C4, with plus toward the ESP, goes to node B. From B, 4.7 kilohm R4 and 1 kilohm R5 to GND feed the HW-104 L and R inputs, and the amp drives the speaker in bridged mode. Also from B, 4.7 kilohm R6 with 2.2 kilohm R7 and 10 nF C5 to GND feeds the line-out jack's tip and ring."></svg>
-<figcaption>The amp path cuts the 3.3 V swing about 5.7 times. For more volume, swap R5 from 1 kΩ to 2.2 kΩ, about twice as loud. The line path gives about 1 V peak to peak, which is consumer line level.</figcaption></figure>
-<div class="note"><b>The HW-104's speaker outputs are bridged.</b> Connect the speaker between L+ and L−, and never connect either lead to GND or to a line-out jack. This holds for both builds. In the PWM option, use J2 for line out. It's filtered twice and blocks DC.</div>
+<div class="note"><b>The HW-104's speaker outputs are bridged.</b> Connect the speaker between L+ and L−, and never connect either lead to GND or to the DAC's line-out jack.</div>
 </div></section>
 
 <section class="band" id="display"><div class="in grid">
@@ -159,8 +154,8 @@ code{font-size:.92em;background:var(--soft);padding:1px 5px;border-radius:4px;ov
 <h3>If it hums or stays dark</h3>
 <p><b>A whine or ticking that follows the screen:</b> first check that C7 and C8 are fitted, and C7's + is at 19/6. The firmware already sends a frame only when the picture changes, at low contrast. If you still hear it, try these in order.</p>
 <p><b>1. Add R8, 10 Ω.</b> Replace the short 3V3 wire 17/6 → 18/6 on the solder side with a 10 Ω resistor. A 1206 SMD part spans the two pads, or bend a small leaded one flat. With C7 it makes a filter, so the bursts come from C7 instead of the ESP's 3V3. It drops about 0.1–0.25 V; if the screen dims or flickers, use 4.7 Ω.</p>
-<p><b>2. Give the display its own ground.</b> The GND rail is fed from its right end, 24/2, where the HW-104's ground joins. The display's ground current then runs along the same wires as R5, C3, C5 and R7. For a star ground, remove JP2 and the 17/5 → 18/5 wire, and run an insulated wire on the solder side from H3's GND pin (18/5) straight to the ESP's GND pin (16/9).</p>
-<p><b>3. Keep the I²C cable short and away from the audio.</b> Use a 10–15 cm cable, and keep it clear of the DAC cable, the HW-104's inputs and the speaker wires, and of R2, C3 and C4 in the PWM option.</p>
+<p><b>2. Give the display its own ground.</b> The GND rail is fed from its right end, 24/2, where the HW-104's ground joins. The display's ground current then shares the rail with the 6N137 and the HW-104. For a star ground, remove JP2 and the 17/5 → 18/5 wire, and run an insulated wire on the solder side from H3's GND pin (18/5) straight to the ESP's GND pin (16/9).</p>
+<p><b>3. Keep the I²C cable short and away from the audio.</b> Use a 10–15 cm cable, and keep it clear of the DAC cable, the HW-104's inputs and the speaker wires.</p>
 <p><b>A dark screen:</b> check the serial port. <code>oled: no display found</code> means SDA and SCL are swapped, or VCC or GND is missing.</p>
 <p><b>Picture shifted 2 pixels, with noise on one edge:</b> the 1.3" modules use the SH1106 chip. Set <code>OLED_SH1106</code> to 1 in the firmware.</p>
 </div>
@@ -169,8 +164,8 @@ code{font-size:.92em;background:var(--soft);padding:1px 5px;border-radius:4px;ov
 <section class="band" id="pins"><div class="in grid">
 <div>
 <h2>Six GPIOs are wired</h2>
-<p>GPIO5, 6 and 7 carry I²S to the DAC (BCK, LCK, DIN), GPIO20 carries MIDI in, and GPIO0 and GPIO1 run the display. GPIO4 is used only by the PWM option. The firmware also drives the on-board LED on GPIO8, which lights while notes play, and claims GPIO21 as the unused UART transmit pin.</p>
-<figure class="sch scroll"><svg id="pinsvg" viewBox="0 0 640 330" role="img" aria-label="ESP32-C3 SuperMini pin map with USB at the bottom. Left column from the top: 21 UART TX unused, 20 MIDI in, 10 free, 9 boot button, 8 LED, 7 I²S DIN, 6 I²S LCK, 5 I²S BCK, all three to the DAC. Right column from the top: 0 OLED SDA, 1 OLED SCL, 2 strapping, 3 free, 4 PWM audio for the no-DAC option only, 3V3 to the pull-up and display, GND to the rail, 5V to the rail."></svg>
+<p>GPIO5, 6 and 7 carry I²S to the DAC (BCK, LCK, DIN), GPIO20 carries MIDI in, and GPIO0 and GPIO1 run the display. GPIO4 is free. The firmware also drives the on-board LED on GPIO8, which lights while notes play, and claims GPIO21 as the unused UART transmit pin.</p>
+<figure class="sch scroll"><svg id="pinsvg" viewBox="0 0 640 330" role="img" aria-label="ESP32-C3 SuperMini pin map with USB at the bottom. Left column from the top: 21 UART TX unused, 20 MIDI in, 10 free, 9 boot button, 8 LED, 7 I²S DIN, 6 I²S LCK, 5 I²S BCK, all three to the DAC. Right column from the top: 0 OLED SDA, 1 OLED SCL, 2 strapping, 3 free, 4 free, 3V3 to the pull-up and display, GND to the rail, 5V to the rail."></svg>
 <figcaption>The module is shown as it sits on the board, with USB down.</figcaption></figure>
 </div>
 <div>
@@ -179,7 +174,7 @@ code{font-size:.92em;background:var(--soft);padding:1px 5px;border-radius:4px;ov
 <p><b>GPIO18, 19</b> carry the USB data that the dashboard and flashing use. On the SuperMini they aren't brought out to pins.</p>
 <p><b>GPIO12–17</b> are wired to the flash chip and aren't brought out either.</p>
 <h3>Free for later</h3>
-<p><b>GPIO3 and 10</b> are spare for a button or a pot. <b>GPIO4</b> is free too in the DAC build, as long as R2 isn't fitted.</p>
+<p><b>GPIO3, 4 and 10</b> are spare for a button or a pot.</p>
 </div>
 </div></section>
 
@@ -202,17 +197,16 @@ code{font-size:.92em;background:var(--soft);padding:1px 5px;border-radius:4px;ov
 <section class="band" id="parts"><div class="in">
 <h2>Parts list</h2>
 <div class="scroll"><table class="stack" id="bom"><thead><tr><th>Qty</th><th>Part</th><th>Refs</th><th>Note</th></tr></thead><tbody></tbody></table></div>
-<p class="sm" style="margin-top:10px">You already have most of these from the breadboard version. New items: the sockets and headers, the panel jacks, thin insulated wire, the display and the DAC module. For the DAC build you can skip the rows marked PWM option only.</p>
+<p class="sm" style="margin-top:10px">You already have most of these from the breadboard version. New items: the sockets and headers, the MIDI panel jack, thin insulated wire, the display and the DAC module.</p>
 </div></section>
 
 <section class="band" id="build"><div class="in">
-<h2>Build in five stages, testing after each</h2>
+<h2>Build in four stages, testing after each</h2>
 <ol class="steps">
 <li><b>R3, sockets and rails.</b> Fit R3 flat at 11/4–15/4 first, with its 3V3 wire 16/8 → 15/8 → 15/4. Then solder the two 8-pin female headers at columns 10 and 16, rows 3–10, the DIP-8 socket (notch up) and H2. Run the 5 V rail along row 1 and the GND rail along row 2. Add the power wires: 5V 16/10 → 25/10 → 25/1, and GND 16/9 → 24/9 → 24/2.<br><span class="sm">Test: plug in the ESP and USB. The 5 V rail should read 4.8–5.1 V, and the 3V3 pin 3.3 V. Nothing should get warm.</span></li>
 <li><b>MIDI input.</b> Fit R1, D1 (stripe at 3/5), C2, the wires and the JP1 jumper, then insert the 6N137. Wire the MIDI jack’s ring and tip to J1.<br><span class="sm">Test: with the MiniLab idle, GPIO20 (10/4) reads about 3.3 V, never 5 V. Play keys: the dashboard's “din bytes” count goes up, and notes play.</span></li>
-<li><b>DAC and amp.</b> Fit H4 (1 × 6 pins) at 1/10–6/10. On the component side, fit JP4 from the 5 V rail at 1/1 down the left edge to 1/9, and JP5 from the GND rail at 2/2 down to 2/9, between J1 and R1. Underneath, wire 5 V 1/9 → 1/10, GND 2/9 → 2/10 → 3/10, and the I²S lines: 10/8 → 4/8 → 4/10 (GPIO7, DIN), 10/9 → 5/9 → 5/10 (GPIO6, LCK), 10/10 → 6/10 (GPIO5, BCK). Set the DAC's back jumpers (FLT L, DEMP L, XSMT H, FMT L). Run the 6-wire cable by name, H4 left to right: VIN, GND, SCK, DIN, LCK, BCK. Wire the HW-104's 5 V and GND to H2, its L and R inputs to the DAC's L and R through R9 and R10, and the speaker to L+ and L−. C6 is optional.<br><span class="sm">Test: before plugging in the DAC, 1/10 reads 5 V, 2/10 and 3/10 read 0 Ω to the GND rail, and 4/10, 5/10 and 6/10 beep through to ESP pins 7, 6 and 5. Flash the default firmware: the serial port prints “audio: I2S DAC on BCK 5, LCK 6, DIN 7”. With the amp volume low, play a note, then turn it up slowly. No sound at all usually means XSMT isn't set to H. For line out, plug the DAC's jack into an input that's turned down, then bring it up. Both channels play the same mono signal.</span></li>
-<li><b>PWM option, no DAC.</b> Skip this stage in the DAC build. Fit R2, C3, C4 (+ at 19/7, toward the ESP), R4 and R5, then R6, R7 and C5, and wire a line-out jack to J2. Connect the HW-104's L and R inputs through H2 instead of the DAC. Build with <code>-DAUDIO_I2S=0</code> (see Audio out).<br><span class="sm">Test: play a note at low amp volume. A hum or buzz with no notes playing usually means a GND wire is missing. J2 plays the same mono signal on both channels.</span></li>
-<li><b>Display.</b> Fit H3 at 18/3–18/6. Wire SDA 16/3 → 18/3 and SCL 16/4 → 18/4 on the solder side. Bring GND with JP2 (17/2 → 17/5) and 3V3 with JP3 (17/8 → 17/6, beside R2) on the component side, then join 17/5 → 18/5, 17/6 → 18/6 and 16/8 → 17/8 underneath. Fit C7 (100 µF) standing at 19/5–19/6 with + at 19/6, and wire 18/5 → 19/5 and 18/6 → 19/6 underneath. Then solder C8 (100 nF) on the solder side, straight across H3's GND and 3V3 pins (18/5 and 18/6), with its leads as short as possible. Plug the OLED in with its pins matched by name.<br><span class="sm">Test: before plugging in the OLED, H3's 3V3 pin reads 3.3 V and its GND pin 0 Ω to the GND rail. A lower 3V3 reading means a solder bridge or a reversed C7. With the OLED in, the serial port prints “oled: found at 0x3C” and the status screen appears. With no notes playing and the amp turned up, changing a control should make no whine. If it does, see Display.</span></li>
+<li><b>DAC and amp.</b> Fit H4 (1 × 6 pins) at 1/10–6/10. On the component side, fit JP4 from the 5 V rail at 1/1 down the left edge to 1/9, and JP5 from the GND rail at 2/2 down to 2/9, between J1 and R1. Underneath, wire 5 V 1/9 → 1/10, GND 2/9 → 2/10 → 3/10, and the I²S lines: 10/8 → 4/8 → 4/10 (GPIO7, DIN), 10/9 → 5/9 → 5/10 (GPIO6, LCK), 10/10 → 6/10 (GPIO5, BCK). Set the DAC's back jumpers (FLT L, DEMP L, XSMT H, FMT L). Run the 6-wire cable by name, H4 left to right: VIN, GND, SCK, DIN, LCK, BCK. Wire the HW-104's 5 V and GND to H2, its L and R inputs to the DAC's L and R through R9 and R10, and the speaker to L+ and L−. C6 is optional.<br><span class="sm">Test: before plugging in the DAC, 1/10 reads 5 V, 2/10 and 3/10 read 0 Ω to the GND rail, and 4/10, 5/10 and 6/10 beep through to ESP pins 7, 6 and 5. Flash the firmware: the serial port prints “audio: I2S DAC on BCK 5, LCK 6, DIN 7”. With the amp volume low, play a note, then turn it up slowly. No sound at all usually means XSMT isn't set to H. For line out, plug the DAC's jack into an input that's turned down, then bring it up. Both channels play the same mono signal.</span></li>
+<li><b>Display.</b> Fit H3 at 18/3–18/6. Wire SDA 16/3 → 18/3 and SCL 16/4 → 18/4 on the solder side. Bring GND with JP2 (17/2 → 17/5) and 3V3 with JP3 (17/8 → 17/6) on the component side, then join 17/5 → 18/5, 17/6 → 18/6 and 16/8 → 17/8 underneath. Fit C7 (100 µF) standing at 19/5–19/6 with + at 19/6, and wire 18/5 → 19/5 and 18/6 → 19/6 underneath. Then solder C8 (100 nF) on the solder side, straight across H3's GND and 3V3 pins (18/5 and 18/6), with its leads as short as possible. Plug the OLED in with its pins matched by name.<br><span class="sm">Test: before plugging in the OLED, H3's 3V3 pin reads 3.3 V and its GND pin 0 Ω to the GND rail. A lower 3V3 reading means a solder bridge or a reversed C7. With the OLED in, the serial port prints “oled: found at 0x3C” and the status screen appears. With no notes playing and the amp turned up, changing a control should make no whine. If it does, see Display.</span></li>
 </ol>
 </div></section>
 
@@ -224,16 +218,13 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 /* ---------------- perfboard ---------------- */
 const P=30,OX=56,OY=46,COLS=25,ROWS=10;
 const X=c=>OX+(c-.5)*P,Y=r=>OY+(r-.5)*P;
-const NET={v5:'#e23b3b',gnd:'#1c1c1c',v33:'#ff9f1a',midi:'#38b6ff',aud:'#ffffff',amp:'#ffd23f',line:'#c9a6ff',sda:'#4fe08a',scl:'#ff6fcf',i2s:'#2fe0d0'};
+const NET={v5:'#e23b3b',gnd:'#1c1c1c',v33:'#ff9f1a',midi:'#38b6ff',sda:'#4fe08a',scl:'#ff6fcf',i2s:'#2fe0d0'};
 // [net, points, top-side jumper?]
 const wires=[
  ['v5',[[1,1],[25,1]]],['v5',[[16,10],[25,10],[25,1]]],['v5',[[8,3],[8,5],[7,5]]],['v5',[[8,4],[7,4]]],['v5',[[7,3],[8,3]]],
  ['gnd',[[1,2],[24,2]]],['gnd',[[16,9],[24,9],[24,2]]],['gnd',[[6,2],[6,7],[7,7]]],
  ['v33',[[16,8],[15,8],[15,4]]],
  ['midi',[[1,4],[2,4]]],['midi',[[3,4],[3,5],[4,5]]],['midi',[[1,6],[4,6]]],['midi',[[7,6],[9,6],[9,4],[10,4]]],['midi',[[10,4],[11,4]]],
- ['aud',[[16,7],[17,7]]],['aud',[[18,7],[19,7]]],['aud',[[18,7],[18,8]]],['aud',[[20,7],[21,7]]],['aud',[[20,7],[20,6]]],
- ['amp',[[20,5],[20,3],[23,3]]],['amp',[[19,3],[20,3]]],
- ['line',[[22,7],[23,7]]],['line',[[22,7],[22,8]]],['line',[[21,8],[22,8]]],
  ['sda',[[16,3],[18,3]]],['scl',[[16,4],[18,4]]],['gnd',[[17,5],[18,5]]],['v33',[[16,8],[17,8]]],['v33',[[17,6],[18,6]]],['gnd',[[18,5],[19,5]]],['v33',[[18,6],[19,6]]],
  ['i2s',[[10,8],[4,8],[4,10]]],['i2s',[[10,9],[5,9],[5,10]]],['i2s',[[10,10],[6,10]]],['v5',[[1,9],[1,10]]],['gnd',[[2,9],[2,10],[3,10]]],
  ['v5',[[8,1],[8,3]],1],['v5',[[1,1],[1,9]],1],['gnd',[[2,2],[2,9]],1]
@@ -247,23 +238,14 @@ const parts=[
  {r:'JP1',k:'jmp',c:'v5',a:[8,1],b:[8,3],d:'Insulated jumper, component side',n:'5 V hops over the GND rail'},
  {r:'R3',k:'rf',a:[11,4],b:[15,4],v:'1k',d:'Resistor 1 kΩ, lying flat under the ESP',n:'Pull-up to 3V3; fit before the ESP'},
  {r:'U1',k:'esp',a:[10,3],b:[16,10],d:'ESP32-C3 SuperMini on 2 × 8 female headers',n:'USB-C down, overhanging the bottom edge'},
- {r:'R2',k:'rs',lp:'b',a:[17,7],b:[18,7],v:'220',d:'Resistor 220 Ω, standing',n:'PWM option only. Body at 17/7, next to GPIO4'},
- {r:'C3',k:'cs',a:[18,8],b:[18,9],v:'100n',d:'Ceramic 100 nF',n:'PWM option only. Low-pass about 7 kHz'},
- {r:'C4',k:'es',a:[19,7],b:[20,7],lb:[19.5,7.95],v:'10µ',d:'Electrolytic 10 µF, standing',n:'PWM option only. + at 19/7 (toward the ESP)'},
- {r:'R4',k:'rs',a:[20,6],b:[20,5],v:'4k7',d:'Resistor 4.7 kΩ, standing',n:'PWM option only. Amp divider, top'},
- {r:'R5',k:'rs',a:[19,3],b:[19,2],v:'1k',d:'Resistor 1 kΩ, standing',n:'PWM option only. Amp divider, bottom (2.2 kΩ is louder)'},
- {r:'R6',k:'rs',a:[21,7],b:[22,7],v:'4k7',d:'Resistor 4.7 kΩ, standing',n:'PWM option only. Line divider, top'},
- {r:'R7',k:'rs',a:[22,8],b:[22,9],v:'2k2',d:'Resistor 2.2 kΩ, standing',n:'PWM option only. Line divider, bottom'},
- {r:'C5',k:'cs',a:[21,8],b:[21,9],v:'10n',d:'Ceramic 10 nF',n:'PWM option only. Second filter, about 10 kHz'},
- {r:'J2',k:'pads',a:[23,7],b:[24,7],t:['tip','gnd'],d:'Wire pads for the line-out jack',n:'PWM option only (the DAC has its own jack). Tip 23/7 (also wire the ring), sleeve 24/7'},
- {r:'H2',k:'hdr',a:[22,3],b:[25,3],d:'1 × 4 pin header to HW-104',n:'R, L, GND, 5V. With the DAC, only GND and 5V are used'},
+ {r:'H2',k:'hdr',a:[24,3],b:[25,3],d:'1 × 2 pin header to HW-104 power',n:'GND, 5V; the amp’s L and R come from the DAC'},
  {r:'H4',k:'hdr2',a:[1,10],b:[6,10],d:'1 × 6 male pin header to the PCM5102A DAC (6-wire cable)',n:'Left to right: VIN (5V), GND, SCK (to GND), DIN (GPIO7), LCK (GPIO6), BCK (GPIO5)'},
  {r:'JP4',k:'jmp',c:'v5',bend:-20,a:[1,1],b:[1,9],d:'Insulated jumper, component side',n:'5 V rail to H4 pin 1 (via 1/9 → 1/10); runs down the left edge, over J1’s pads'},
  {r:'JP5',k:'jmp',c:'gnd',bend:-24,a:[2,2],b:[2,9],d:'Insulated jumper, component side',n:'GND rail to H4 pins 2 and 3 (via 2/9 → 2/10 → 3/10); runs between J1 and R1'},
  {r:'C6',k:'es',a:[25,5],b:[24,5],v:'100µ',d:'Electrolytic 100 µF, optional',n:'+ at 25/5'},
  {r:'H3',k:'hdrv',a:[18,3],b:[18,6],d:'1 × 4 pin header to the OLED',n:'Top to bottom: SDA, SCL, GND, 3V3'},
  {r:'JP2',k:'jmp',c:'gnd',a:[17,2],b:[17,5],d:'Insulated jumper, component side',n:'GND rail to H3 GND (via 17/5 → 18/5)'},
- {r:'JP3',k:'jmp',c:'v33',a:[17,8],b:[17,6],d:'Insulated jumper, component side',n:'3V3 to H3 (via 17/6 → 18/6); passes beside R2'},
+ {r:'JP3',k:'jmp',c:'v33',a:[17,8],b:[17,6],d:'Insulated jumper, component side',n:'3V3 to H3 (via 17/6 → 18/6)'},
  {r:'C7',k:'es',a:[19,6],b:[19,5],lb:[19.03,4],l2:1,v:'100µ',d:'Electrolytic 100 µF, 6.3 V+, standing',n:'+ at 19/6 (3V3), − at 19/5 (GND); wired to H3 pins 4 and 3'},
  {r:'C8',k:'csb',a:[18,5],b:[18,6],v:'100n',d:'Ceramic 100 nF, on the solder side',n:'Straight across H3’s GND and 3V3 pins; shown as the orange tag between them'}
 ];
@@ -290,12 +272,11 @@ function drawPart(p){
   s+=T((x1+x2)/2,y1+16,'U1 ESP32-C3 (outline)','text-anchor="middle" font-size="12"')+T((x1+x2)/2,y2+36,'USB-C','text-anchor="middle" style="fill:var(--ink)"');
   const L=['21','20','10','9','8','7','6','5'],R=['0','1','2','3','4','3V3','GND','5V'];
   for(let i=0;i<8;i++)s+=`<circle cx="${X(10)}" cy="${Y(3+i)}" r="6" fill="#e6c25a"/><circle cx="${X(16)}" cy="${Y(3+i)}" r="6" fill="#e6c25a"/>`+T(X(10)+11,Y(3+i)+5,L[i],'font-size="12"')+T(X(16)-11,Y(3+i)+5,R[i],'font-size="12" text-anchor="end"');}
- else if(p.k==='hdr'){s+=`<rect x="${X(22)-12}" y="${Y(3)-12}" width="${4*P-6}" height="24" rx="2" fill="#111"/>`;
-  ['R','L','G','5V'].forEach((t,i)=>{s+=`<rect x="${X(22+i)-5}" y="${Y(3)-5}" width="10" height="10" fill="#e6c25a"/>`+T(X(22+i),Y(3)+27,t,'text-anchor="middle" font-size="12"');});
-  s+=T(X(23.5),Y(3)-18,'H2 → HW-104','text-anchor="middle"');}
+ else if(p.k==='hdr'){s+=`<rect x="${X(24)-12}" y="${Y(3)-12}" width="${P+24}" height="24" rx="2" fill="#111"/>`;
+  ['G','5V'].forEach((t,i)=>{s+=`<rect x="${X(24+i)-5}" y="${Y(3)-5}" width="10" height="10" fill="#e6c25a"/>`+T(X(24+i),Y(3)+27,t,'text-anchor="middle" font-size="12"');});
+  s+=T(X(24),Y(3)-18,'H2 → HW-104','text-anchor="middle"');}
  else if(p.k==='pads'){[p.a,p.b].forEach((q,i)=>{s+=`<circle cx="${X(q[0])}" cy="${Y(q[1])}" r="8" fill="none" stroke="#fff" stroke-width="2"/>`;});
-  s+=p.r==='J1'?T(X(1)-26,Y(4)+5,'ring','text-anchor="end" style="fill:var(--ink)"')+T(X(1)-26,Y(6)+5,'tip','text-anchor="end" style="fill:var(--ink)"')+T(X(1)-26,Y(5)+5,'J1','text-anchor="end" font-weight="600" style="fill:var(--ink)"')
-   :T(X(23.5),Y(7)-14,'J2 line','text-anchor="middle"');}
+  s+=T(X(1)-26,Y(4)+5,'ring','text-anchor="end" style="fill:var(--ink)"')+T(X(1)-26,Y(6)+5,'tip','text-anchor="end" style="fill:var(--ink)"')+T(X(1)-26,Y(5)+5,'J1','text-anchor="end" font-weight="600" style="fill:var(--ink)"');}
  else if(p.k==='jmp'){const col=p.c==='gnd'?'#9aa3ad':NET[p.c],bend=p.bend??(p.r==='JP1'?26:-12);s+=`<path d="M${ax} ${ay} C ${ax+bend} ${ay+6}, ${bx+bend} ${by-6}, ${bx} ${by}" fill="none" stroke="#0008" stroke-width="7"/><path d="M${ax} ${ay} C ${ax+bend} ${ay+6}, ${bx+bend} ${by-6}, ${bx} ${by}" fill="none" stroke="${col}" stroke-width="4" stroke-dasharray="7 4"/>`+(p.r==='JP1'?T(ax-10,my+5,'JP1','text-anchor="end"'):'');}
  else if(p.k==='hdrv'){s+=`<rect x="${X(18)-12}" y="${Y(3)-12}" width="24" height="${4*P-6}" rx="2" fill="#111"/>`;
   ['sda','scl','gnd','v33'].forEach((n,i)=>{s+=`<rect x="${X(18)-6}" y="${Y(3+i)-6}" width="12" height="12" fill="${n==='gnd'?'#9aa3ad':NET[n]}" stroke="#e6c25a" stroke-width="2"/>`;});
@@ -319,7 +300,7 @@ function board(){
 board();
 
 /* parts table + highlight */
-const holes=p=>p.k==='dip'?'4 & 7 / 4–7':p.k==='esp'?'10 & 16 / 3–10':p.k==='hdr'?'22–25 / 3':p.k==='hdrv'?'18 / 3–6':p.k==='hdr2'?'1–6 / 10':p.k==='csb'?'18/5 – 18/6, solder side':`${p.a[0]}/${p.a[1]} – ${p.b[0]}/${p.b[1]}`;
+const holes=p=>p.k==='dip'?'4 & 7 / 4–7':p.k==='esp'?'10 & 16 / 3–10':p.k==='hdr'?'24–25 / 3':p.k==='hdrv'?'18 / 3–6':p.k==='hdr2'?'1–6 / 10':p.k==='csb'?'18/5 – 18/6, solder side':`${p.a[0]}/${p.a[1]} – ${p.b[0]}/${p.b[1]}`;
 $('ptab').tBodies[0].innerHTML=parts.map(p=>`<tr class="pt" data-ref="${p.r}"><td><b>${esc(p.r)}</b></td><td>${esc(p.d)}</td><td>${esc(holes(p))}</td><td>${esc(p.n)}</td></tr>`).join('');
 let hiRef=null;
 function hi(ref){hiRef=ref;document.querySelectorAll('.pt').forEach(e=>e.classList.toggle('hi',e.dataset.ref===ref));
@@ -403,33 +384,8 @@ const lab=(x,y,r,v,a='start')=>tx(x,y,r,a,'t b')+tx(x,y+16,v,a,'t m');
  s+=`<rect class="w body" x="760" y="60" width="120" height="130" rx="6"/>`+tx(820,52,'HW-104','middle','t b')+tx(768,105,'L in')+tx(768,145,'R in')+tx(820,172,'PAM8403','middle','t m');
  s+=tx(820,212,'speaker on L+ and L−','middle','t m')+tx(820,230,'start at low volume','middle','t warn');
  s+=`<g class="lin">`+ln([[560,290],[760,290]])+`</g><rect class="w body" x="760" y="260" width="120" height="60" rx="8"/>`+tx(820,286,'Line out','middle','t b')+tx(820,304,'about 2 Vrms','middle','t m');
- s+=tx(690,252,'2 Vrms, much hotter than PWM','middle','t warn');
+ s+=tx(690,252,'2 Vrms, a hot line level','middle','t warn');
  $('dacsvg').innerHTML=s;
-}
-
-/* ---------------- audio schematic (PWM option) ---------------- */
-{
- let s='';
- s+=tx(20,30,'PWM option, AUDIO_I2S=0','start','t warn');
- s+=tx(20,104,'GPIO4','start','t b')+tx(20,120,'PWM','start','t m');
- s+=`<g style="color:#c0561a">`+ln([[70,110],[110,110]])+`</g>`+sym(110,110,200,110,'R')+lab(155,86,'R2','220 Ω','middle');
- s+=ln([[200,110],[280,110]])+dot(240,110)+sym(240,110,240,190,'C')+gnd(240,190)+lab(252,150,'C3','100 nF');
- s+=sym(280,110,360,110,'CP')+lab(320,86,'C4','10 µF','middle')+tx(240,72,'A','middle','t m')+tx(400,92,'B','middle','t m');
- s+=ln([[360,110],[440,110]])+dot(400,110);
- // amp
- s+=sym(440,110,530,110,'R')+lab(485,86,'R4','4.7 kΩ','middle')+ln([[530,110],[630,110]])+dot(580,110)+sym(580,110,580,190,'R')+gnd(580,190)+lab(592,150,'R5','1 kΩ')+tx(580,92,'C','middle','t m');
- s+=ln([[630,100],[630,124]])+ln([[630,100],[660,100]])+ln([[630,124],[660,124]])+dot(630,110);
- s+=`<rect class="w body" x="660" y="70" width="110" height="120" rx="6"/>`+tx(715,62,'HW-104','middle','t b')+tx(668,104,'L in')+tx(668,128,'R in')+tx(715,160,'PAM8403','middle','t m');
- s+=rail(715,30,'5 V')+ln([[715,30],[715,70]])+ln([[715,190],[715,210]])+gnd(715,210)+ln([[715,30],[880,30]])+sym(880,30,880,90,'CP')+gnd(880,90)+lab(892,56,'C6','100 µF');
- s+=ln([[770,104],[810,104]])+ln([[770,144],[810,144]])+tx(778,98,'L+','start','t m')+tx(778,160,'L−','start','t m');
- s+=`<rect class="w body" x="810" y="110" width="14" height="28"/><polygon class="w body" points="824,110 846,94 846,154 824,138"/>`+ln([[810,104],[810,110]])+ln([[810,144],[810,138]]);
- s+=tx(830,182,'speaker, no GND','middle','t warn');
- // line
- s+=`<g style="color:#7a5cc7">`+ln([[400,110],[400,290],[440,290]])+`</g>`+sym(440,290,530,290,'R')+lab(485,266,'R6','4.7 kΩ','middle');
- s+=ln([[530,290],[720,290]])+dot(580,290)+dot(650,290)+sym(580,290,580,340,'R')+gnd(580,340)+lab(592,316,'R7','2.2 kΩ')+sym(650,290,650,340,'C')+gnd(650,340)+lab(662,316,'C5','10 nF')+tx(580,274,'D','middle','t m');
- s+=`<rect class="w body" x="720" y="250" width="80" height="110" rx="8"/>`+tx(760,242,'J2 line out','middle','t b')+tx(728,284,'tip')+tx(728,306,'ring')+tx(728,346,'sleeve');
- s+=ln([[700,290],[700,302],[720,302]])+dot(700,290)+ln([[720,340],[690,340],[690,356]])+gnd(690,356);
- $('audiosvg').innerHTML=s;
 }
 
 /* ---------------- OLED schematic ---------------- */
@@ -452,7 +408,7 @@ const lab=(x,y,r,v,a='start')=>tx(x,y,r,a,'t b')+tx(x,y+16,v,a,'t m');
 /* ---------------- pin map ---------------- */
 {
  const L=[['21','UART TX, unused','m'],['20','MIDI in ← 6N137','mid'],['10','free','m'],['9','BOOT, avoid','w2'],['8','LED, avoid','w2'],['7','I²S DIN → DAC','aud'],['6','I²S LCK → DAC','aud'],['5','I²S BCK → DAC','aud']];
- const R=[['0','OLED SDA → H3','dsp'],['1','OLED SCL → H3','dsp'],['2','strapping, avoid','w2'],['3','free','m'],['4','PWM option only','m'],['3V3','R3, display','v'],['GND','GND rail','v'],['5V','5 V rail, DAC','v']];
+ const R=[['0','OLED SDA → H3','dsp'],['1','OLED SCL → H3','dsp'],['2','strapping, avoid','w2'],['3','free','m'],['4','free','m'],['3V3','R3, display','v'],['GND','GND rail','v'],['5V','5 V rail, DAC','v']];
  const col={dsp:'#1a9c55',m:'var(--mut)',mid:'#1f8fd0',aud:'#c0561a',w2:'#ff7a1a',v:'currentColor'};
  let s=`<rect x="230" y="20" width="180" height="270" rx="10" fill="#20305e"/><rect x="290" y="282" width="60" height="38" rx="6" fill="#b9bfc6"/><text x="320" y="306" text-anchor="middle" font-size="12" fill="#10223a" font-family="Inter,sans-serif">USB-C</text><rect x="295" y="34" width="50" height="34" rx="3" fill="#a7acb2"/>`;
  for(let i=0;i<8;i++){const y=96+i*24;
@@ -474,9 +430,9 @@ const lab=(x,y,r,v,a='start')=>tx(x,y,r,a,'t b')+tx(x,y+16,v,a,'t m');
 {
  const bom=[['1','Perfboard, 25 × 10 holes (3 × 7 cm)','',''],['1','ESP32-C3 SuperMini + 2 × 8-pin female headers','U1','Sockets make it removable'],['1','6N137 + DIP-8 socket','U2','Needs 5 V supply'],['1','1N4148 diode','D1','Reverse protection for the LED'],
  ['1','PCM5102A I²S DAC module (purple GY-PCM5102) + 6-wire Dupont cable','','Off the board, plugs into H4. Jumpers FLT L, DEMP L, XSMT H, FMT L'],['2','Resistor 10 kΩ','R9, R10','In series with the HW-104’s L and R inputs, off the board'],['1','1 × 6 male pin header','H4','To the DAC'],
- ['2','Resistor 220 Ω','R1, R2','R2: PWM option only'],['2','Resistor 1 kΩ','R3, R5','R5: PWM option only (2.2 kΩ for louder)'],['2','Resistor 4.7 kΩ','R4, R6','PWM option only'],['1','Resistor 2.2 kΩ','R7','PWM option only'],
- ['3','Ceramic capacitor 100 nF','C2, C3, C8','C3: PWM option only. C8 sits across H3 on the solder side; a 1206 SMD part fits'],['1','Ceramic capacitor 10 nF','C5','PWM option only, cleaner line out'],['1','Electrolytic 10 µF, 10 V+','C4','PWM option only; mind the polarity'],['2','Electrolytic 100 µF, 10 V+','C6, C7','C6 optional. C7 filters the display (6.3 V is enough); mind the polarity'],['1','Resistor 10 Ω (1206 SMD or small leaded)','R8','Optional, only if the display still whines'],
- ['1','3.5 mm TRS panel jack, mounted on the case','J1','MIDI in, wired to pads on the board'],['1','3.5 mm TRS panel jack, mounted on the case','J2','PWM option only; the DAC has its own line-out jack'],['2','1 × 4 male pin header','H2, H3','Or solder wires'],['1','OLED 128 × 64, I²C (SSD1306, 0.96"), + 4-wire Dupont cable','','SH1106 (1.3") also works; see Display'],['1','HW-104 (PAM8403) module + 4–8 Ω speaker','',''],['1','5 V 2.4 A two-port USB charger','','Powers the board and the MiniLab']];
+ ['1','Resistor 220 Ω','R1',''],['1','Resistor 1 kΩ','R3',''],
+ ['2','Ceramic capacitor 100 nF','C2, C8','C8 sits across H3 on the solder side; a 1206 SMD part fits'],['2','Electrolytic 100 µF, 10 V+','C6, C7','C6 optional. C7 filters the display (6.3 V is enough); mind the polarity'],['1','Resistor 10 Ω (1206 SMD or small leaded)','R8','Optional, only if the display still whines'],
+ ['1','3.5 mm TRS panel jack, mounted on the case','J1','MIDI in, wired to pads on the board'],['1','2 × 1 male pin header','H2','Amp power; or solder wires'],['1','1 × 4 male pin header','H3','Or solder wires'],['1','OLED 128 × 64, I²C (SSD1306, 0.96"), + 4-wire Dupont cable','','SH1106 (1.3") also works; see Display'],['1','HW-104 (PAM8403) module + 4–8 Ω speaker','',''],['1','5 V 2.4 A two-port USB charger','','Powers the board and the MiniLab']];
  $('bom').tBodies[0].innerHTML=bom.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
 }
 }
